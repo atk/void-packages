@@ -1,7 +1,7 @@
 # Template file for 'rpi5-kernel'
 #
 # We track the latest Raspberry Pi LTS kernel as that is what is used in the
-# official Raspberry Pi OS distribution. This is currently 6.12:
+# official Raspberry Pi OS distribution. This is currently 7.0:
 #
 # https://forums.raspberrypi.com/viewtopic.php?t=379745
 #
