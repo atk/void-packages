@@ -1,0 +1,1 @@
+sed -e "/dtoverlay=argon-oneup-battery/d" -i /boot/config.txt

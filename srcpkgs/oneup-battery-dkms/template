@@ -1,0 +1,43 @@
+# Template file for 'oneup-battery-dkms'
+pkgname=oneup-battery-dkms
+version=0.0.1
+_githash=eb490f308b2cd77572d6080ff31dfbb17eda6824
+revision=1
+# the Argon40 one-up is a Pi CM5-based notebook, so only aarch64 will be supported
+archs="aarch64-*"
+build_wrksrc="battery"
+hostmakedepends="dtc"
+depends="dkms rpi5-kernel-headers"
+short_desc="battery driver for the Argon40 one-up (dkms module)"
+maintainer="Alex Lohr <alexthkloss@web.de>"
+license="GPL-3.0-or-later"
+homepage="https://github.com/JeffCurless/argon-oneup/"
+distfiles="https://github.com/JeffCurless/argon-oneup/archive/${_githash}.tar.gz"
+checksum=9cf151aa15361ded4efdbfaa2857efeeeb3f2660c8204b8659eda64f278e8025
+dkms_modules="oneUpPower ${version}"
+
+do_build() {
+	# device tree binary file
+	dtc -I dts -O dtb -o dts/argon-oneup-battery.dtbo dts/argon-oneup-battery.dts
+
+	# remove superfluous post install script meant for other distros
+	vsed -i -e "/POST_INSTALL=\"./postinstall\"/d" dkms/dkms.conf
+}
+
+do_install() {
+	# device tree binary file
+  vmkdir boot
+  vinstall dts/argon-oneup-battery.dtb /boot/argon-oneup/battery.dtb
+
+	# dkms
+	local dkmsDir = usr/src/oneUpPower-${version}
+	vmkdir ${dkmsDir}/src
+	vinstall dkms/dkms.conf ${dkmsDir}
+	vinstall dkms/Makefile ${dkmsDir}/src
+	vinstall kdir.sh ${dkmsDir}/src
+	vinstall oneUpPower.c ${dkmsDir}/src
+
+	# modules-load(5) file
+	mkdir usr/lib/modules-load.d
+	echo "oneUpPower" > ${DESTDIR}/usr/lib/modules-load.d/oneUpPower.conf
+}
