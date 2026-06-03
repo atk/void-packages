@@ -18,6 +18,7 @@ version=7.3.1
 revision=1
 _githash=5f369cb6094aa8e5bb574ca000cfd04494dc93c7
 
+
 archs="aarch64*"
 hostmakedepends="perl kmod uboot-mkimage openssl-devel bc bison flex xz pahole
  python3 elfutils-devel cpio tar zstd"
@@ -28,6 +29,7 @@ license="GPL-2.0-only"
 homepage="http://www.kernel.org"
 distfiles="https://github.com/raspberrypi/linux/archive/${_githash}.tar.gz"
 checksum=
+
 
 python_version=3
 
