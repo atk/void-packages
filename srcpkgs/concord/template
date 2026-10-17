@@ -1,0 +1,15 @@
+# Template file for 'concord'
+pkgname=concord
+version=2.6.2
+revision=1
+build_style=cargo
+hostmakedepends="cmake pkg-config"
+makedepends="alsa-lib-devel libzstd-devel pipewire-devel clang23-devel libva-devel"
+depends=""
+short_desc="A feature-rich TUI client for Discord"
+maintainer="Alex Lohr <alexthkloss@web.de>"
+license="GPL-3.0"
+homepage="https://github.com/chojs23/concord"
+changelog="https://github.com/chojs23/concord/releases"
+distfiles="https://github.com/chojs23/concord/archive/refs/tags/v${version}.tar.gz"
+checksum=8e13216c2510aa2e8cadfd6d9147f41aa50edc489d5c9033736b934166da497a
