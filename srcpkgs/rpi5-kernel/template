@@ -26,7 +26,7 @@ maintainer="classabbyamp <void@placeviolette.net>"
 license="GPL-2.0-only"
 homepage="http://www.kernel.org"
 distfiles="https://github.com/raspberrypi/linux/archive/${_githash}.tar.gz"
-checksum=
+checksum=e24f3133d3131dbd00bbd06a9df378e1e9000f4ee0a364d5d6f47b16e9faccba
 python_version=3
 
 _kernver="${version}_${revision}"
