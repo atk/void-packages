@@ -1,6 +1,6 @@
 # Template file for 'concord'
 pkgname=concord
-version=2.6.3
+version=2.6.4
 revision=1
 build_style=cargo
 hostmakedepends="cmake pkg-config"
@@ -12,4 +12,4 @@ license="GPL-3.0"
 homepage="https://github.com/chojs23/concord"
 changelog="https://github.com/chojs23/concord/releases"
 distfiles="https://github.com/chojs23/concord/archive/refs/tags/v${version}.tar.gz"
-checksum=473059af85ca8c7d2433ebd2a024951a8159c6109399fecaad238deaf2fd717a
+checksum=fb238450a554c1b52a09d593b40c4ee2d98cd9eb7ca1e32345ee85b6035d2d29
