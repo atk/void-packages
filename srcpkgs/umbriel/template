@@ -1,0 +1,19 @@
+# Template file for 'umbriel'
+pkgname=umbriel
+version=0.1.0
+_githash=1bbbf155d25b2a338c7b6d52863d9f6efaf346ac
+revision=1
+build_style=meson
+build_helper=qemu
+hostmakedepends="pkg-config wayland-devel"
+makedepends="eudev-libudev-devel jemalloc-devel wlroots0.20-devel libinput-devel libei-devel
+	cairo-devel pango-devel libxkbcommon-devel tomlplusplus-devel xcb-proto xcb-util-wm-devel 
+	xcb-imdkit-devel xcb-util-renderutil-devel nlohmann-json pixman-devel libdisplay-info-devel
+	wayland-devel wayland-protocols libdrm-devel"
+depends=""
+short_desc="Wayland compositor to go along the noctalia shell"
+maintainer="Alex Lohr <alexthkloss@web.de>"
+license="MIT"
+homepage="https://noctalia.dev/umbriel"
+distfiles="https://github.com/noctalia-dev/umbriel/archive/${_githash}.tar.gz"
+checksum=22e167ca7919fa6d6f9ec1afc1738860c4c370465f623853e90d7d7b59f9c866
