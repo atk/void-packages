@@ -1,0 +1,40 @@
+# Template file for 'oneUpPower-dkms'
+pkgname=oneUpPower-dkms
+version=0.1
+revision=1
+_githash=eb490f308b2cd77572d6080ff31dfbb17eda6824
+archs="aarch64-*" # One-Up is based on RPi5
+build_wrksrc="battery"
+hostmakedepends="dtc"
+depends="dkms"
+short_desc="Kernel driver (dkms) for the battery interface of the Argon40 OneUp"
+maintainer="Alex Lohr <alexthkloss@web.de>"
+license="GPL-3.0-or-later"
+homepage="https://github.com/JeffCurless/argon-oneup"
+distfiles="https://github.com/JeffCurless/argon-oneup/archive/${_githash}.tar.gz"
+checksum=9cf151aa15361ded4efdbfaa2857efeeeb3f2660c8204b8659eda64f278e8025
+dkms_modules="oneUpPower ${version}"
+
+do_build() {
+	# remove superfluous postinstall script from dkms.conf
+	vsed -i -e "/POST_INSTALL=\"\.\\/postinstall\"/d" dkms/dkms.conf
+	# fix dkms kernel version environment variable in dkms.conf
+	vsed -i -e "s/DKMS_KERNEL_VERSION/kernelver/g" dkms/dkms.conf
+
+	# create the device tree binary
+	dtc -I dts -O dtb -o dts/argon-oneup-battery.dtbo dts/argon-oneup-battery.dts
+}
+
+do_install() {
+	# install the device tree binary
+	vmkdir /boot
+	vinstall dts/argon-oneup-battery.dtbo 644 /boot
+
+	# install the dkms sources
+	local dkms_dir=/usr/src/oneUpPower-${version}
+	vmkdir ${dkms_dir}/src
+	vinstall ./dkms/dkms.conf 644 ${dkms_dir}
+	vinstall ./dkms/Makefile 644 ${dkms_dir}/src
+	vinstall ./oneUpPower.c 644 ${dkms_dir}/src
+	vinstall ./kdir.sh 775 ${dkms_dir}/src
+}

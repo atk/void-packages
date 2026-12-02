@@ -1,0 +1,4 @@
+if [ -z $(grep "dtoverlay=argon-oneup-battery" /boot/config.txt) ]
+then
+	echo "\ndtoverlay=argon-oneup-battery" >> /boot/config.txt
+fi
